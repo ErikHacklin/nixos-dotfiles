@@ -178,6 +178,9 @@
       wallpaperCyclingRecursive = true;
       wallpaperCyclingInterval = 7200;
       wallpaperCyclingFolderPath = "/home/erik/Pictures/Wallpapers";
+      # New feature under development (separate Kiro window): cycle the
+      # wallpaper on each Dux Shell launch (login + shell restart).
+      wallpaperCyclingOnLogin = true;
       showThirdPartyPlugins = true;
       configVersion = 7;
     };

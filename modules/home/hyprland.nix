@@ -1,6 +1,25 @@
 { config, pkgs, lib, inputs, ... }:
 
 {
+  # Polkit authentication agent. Required for GUI apps (e.g. rpi-imager) to
+  # prompt for privilege elevation. Dux Shell does not ship its own agent, so
+  # we run hyprpolkitagent as a proper systemd user service bound to the
+  # graphical session, rather than a racy `systemctl --user start` from a
+  # Hyprland exec (which failed because the package's user unit was never on
+  # the systemd user search path).
+  systemd.user.services.hyprpolkitagent = {
+    Unit = {
+      Description = "Hyprland Polkit authentication agent";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   wayland.windowManager.hyprland = {
     enable = true;
     package = null;
@@ -8,7 +27,6 @@
     configType = "lua";
     extraConfig = ''
       hl.on("hyprland.start", function()
-        hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("valent --gapplication-service")
       end)
 

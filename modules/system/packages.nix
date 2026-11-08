@@ -26,6 +26,8 @@
     jellyfin-desktop
     valent
     cozy
+    rpi-imager
+    gh
   ]);
 
   # Default editor
