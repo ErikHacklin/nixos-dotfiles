@@ -1,6 +1,51 @@
 { config, pkgs, lib, inputs, ... }:
 
+let
+  wallpaperDir = "${config.home.homeDirectory}/Pictures/Wallpapers";
+  dms = lib.getExe config.programs.dank-material-shell.package;
+
+  # Picks a random image from wallpaperDir and applies it through DMS IPC.
+  # `dms ipc call` exits 0 even on failure (e.g. shell not ready yet), so the
+  # result is verified by reading the wallpaper back and retrying until it
+  # matches.
+  randomWallpaper = pkgs.writeShellScript "dms-random-wallpaper" ''
+    set -eu
+    file="$(${pkgs.findutils}/bin/find "${wallpaperDir}" -type f \
+      \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
+      | ${pkgs.coreutils}/bin/shuf -n 1)"
+    if [ -z "$file" ]; then
+      echo "no images found in ${wallpaperDir}" >&2
+      exit 1
+    fi
+    for _ in $(${pkgs.coreutils}/bin/seq 1 30); do
+      ${dms} ipc call wallpaper set "$file" >/dev/null 2>&1 || true
+      if [ "$(${dms} ipc call wallpaper get 2>/dev/null)" = "$file" ]; then
+        echo "wallpaper set to $file"
+        exit 0
+      fi
+      ${pkgs.coreutils}/bin/sleep 1
+    done
+    echo "failed to set wallpaper to $file" >&2
+    exit 1
+  '';
+in
 {
+  # Random wallpaper on every Dux Shell start (login and shell restart).
+  # Wanted by dms.service and ordered after it, so it re-runs whenever the
+  # shell starts or restarts.
+  systemd.user.services.dms-random-wallpaper = {
+    Unit = {
+      Description = "Set a random wallpaper through Dux Shell";
+      After = [ "dms.service" ];
+      PartOf = [ "dms.service" ];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${randomWallpaper}";
+    };
+    Install.WantedBy = [ "dms.service" ];
+  };
+
   programs.dank-material-shell = {
     enable = true;
 
