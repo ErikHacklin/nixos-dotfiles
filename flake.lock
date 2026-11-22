@@ -126,6 +126,26 @@
         "type": "github"
       }
     },
+    "kiro-crew": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795110562,
+        "narHash": "sha256-dy6w5bhkqsLnL8fRtj7cbPaeHIaoBos4csiIEx/M1P0=",
+        "owner": "aijorgenson",
+        "repo": "kiro-crew-nixos",
+        "rev": "94781ef762e565df30721f7a0b81236cf48164d4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "aijorgenson",
+        "repo": "kiro-crew-nixos",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -193,6 +213,7 @@
         "disko": "disko",
         "dms": "dms",
         "home-manager": "home-manager",
+        "kiro-crew": "kiro-crew",
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix"

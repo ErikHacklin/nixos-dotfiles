@@ -28,6 +28,11 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    kiro-crew = {
+      url = "github:aijorgenson/kiro-crew-nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, ... }: {
@@ -38,6 +43,7 @@
         modules = [
           inputs.disko.nixosModules.disko
           inputs.sops-nix.nixosModules.sops
+          inputs.kiro-crew.nixosModules.default
           ./hosts/athena/configuration.nix
           ./hosts/athena/disko.nix
           home-manager.nixosModules.home-manager
