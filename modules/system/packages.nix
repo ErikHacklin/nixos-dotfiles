@@ -22,7 +22,6 @@
     brightnessctl
     wev
     docker-compose
-    hyprpolkitagent
     jellyfin-desktop
     valent
     cozy
