@@ -31,6 +31,12 @@
                 name = "crypted";        # → /dev/mapper/crypted
                 settings = {
                   allowDiscards = true;  # TRIM passthrough for the NVMe SSD
+                  # Skip dm-crypt's internal read/write workqueues and handle I/O
+                  # synchronously (Linux 5.9+). Applied at unlock time via crypttab;
+                  # no on-disk change and no TPM re-enrollment. Experimental: compare
+                  # with ~/.local/share/fio-baseline/run.sh; revert if it is not
+                  # clearly better.
+                  bypassWorkqueues = true;
                 };
                 # No keyFile here → disko prompts for a passphrase interactively
                 # at format time. That passphrase becomes the permanent fallback keyslot.
