@@ -27,6 +27,8 @@
     cozy
     rpi-imager
     gh
+    deluge-gtk
+    bino3d
   ]);
 
   # Default editor
