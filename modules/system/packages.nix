@@ -29,6 +29,7 @@
     gh
     deluge-gtk
     bino3d
+    solaar
   ]);
 
   # Default editor

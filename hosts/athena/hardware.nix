@@ -44,6 +44,7 @@ in
     ];
   };
 
+  hardware.logitech.wireless.enable = true;
   # Intel thermal management - prevents excessive throttling on thin laptops
   services.thermald.enable = true;
 
